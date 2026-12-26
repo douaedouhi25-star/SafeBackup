@@ -5,7 +5,9 @@
 @section('content')
 <div class="d-flex flex-wrap justify-content-between gap-2 mb-4">
     <h2>Gestion des équipements</h2>
-    <a href="{{ route('equipments.create') }}" class="btn btn-primary">+ Ajouter un équipement</a>
+    @if(auth()->user()->isAdmin())
+<a href="{{ route('equipments.create') }}" class="btn btn-primary">+ Ajouter un équipement</a>
+@endif
 </div>
 
 <input type="search" id="recherche" class="form-control mb-3" placeholder="Rechercher un équipement...">
@@ -39,7 +41,8 @@
                     </td>
                     <td class="text-nowrap">
                         <a href="{{ route('equipments.show', $equipment) }}" class="btn btn-info btn-sm">Consulter</a>
-                        <a href="{{ route('equipments.edit', $equipment) }}" class="btn btn-warning btn-sm">Modifier</a>
+                        @if(auth()->user()->isAdmin())
+<a href="{{ route('equipments.edit', $equipment) }}" class="btn btn-warning btn-sm">Modifier</a>
 
                         <form action="{{ route('equipments.destroy', $equipment) }}" method="POST" class="d-inline">
                             @csrf
@@ -48,6 +51,7 @@
                                 Supprimer
                             </button>
                         </form>
+@endif
                     </td>
                 </tr>
                 @empty

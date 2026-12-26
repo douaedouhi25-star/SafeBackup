@@ -8,9 +8,19 @@ use Illuminate\Http\Request;
 
 class BackupController extends Controller
 {
+    private function backupsAutorises()
+    {
+        return auth()->user()->isAdmin()
+            ? Backup::query()
+            : Backup::where('user_id', auth()->id());
+    }
+
     public function index()
     {
-        $backups = Backup::with('equipment')->latest()->get();
+        $backups = $this->backupsAutorises()
+            ->with('equipment')
+            ->latest()
+            ->get();
 
         return view('backups.index', compact('backups'));
     }
@@ -36,11 +46,15 @@ class BackupController extends Controller
 
     public function show(Backup $backup)
     {
+        $this->autoriserBackup($backup);
+
         return view('backups.show', compact('backup'));
     }
 
     public function edit(Backup $backup)
     {
+        $this->autoriserBackup($backup);
+
         $equipments = Equipment::orderBy('name')->get();
 
         return view('backups.edit', compact('backup', 'equipments'));
@@ -48,6 +62,8 @@ class BackupController extends Controller
 
     public function update(Request $request, Backup $backup)
     {
+        $this->autoriserBackup($backup);
+
         $backup->update($this->valider($request));
 
         return redirect()->route('backups.index')
@@ -56,6 +72,8 @@ class BackupController extends Controller
 
     public function destroy(Backup $backup)
     {
+        $this->autoriserBackup($backup);
+
         $backup->delete();
 
         return redirect()->route('backups.index')
@@ -64,6 +82,8 @@ class BackupController extends Controller
 
     public function lancer(Backup $backup)
     {
+        $this->autoriserBackup($backup);
+
         if ($backup->status !== 'running') {
             $backup->update([
                 'status' => 'running',
@@ -79,6 +99,8 @@ class BackupController extends Controller
 
     public function terminer(Backup $backup)
     {
+        $this->autoriserBackup($backup);
+
         if ($backup->status === 'running') {
             $reussie = $backup->equipment->status === 'active';
 
@@ -95,6 +117,15 @@ class BackupController extends Controller
         }
 
         return redirect()->route('backups.show', $backup);
+    }
+
+    private function autoriserBackup(Backup $backup): void
+    {
+        abort_unless(
+            auth()->user()->isAdmin() || $backup->user_id === auth()->id(),
+            403,
+            'Accès interdit à cette sauvegarde.'
+        );
     }
 
     private function historiser(Backup $backup, string $action, string $details): void

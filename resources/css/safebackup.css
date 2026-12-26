@@ -1,0 +1,22 @@
+body { background: #f1f5f9 !important; font-family: "Segoe UI", system-ui, sans-serif; }
+
+#menu, .navbar { background: linear-gradient(180deg, #0f172a, #1e3a8a) !important; }
+#menu h4 { font-weight: 700; letter-spacing: .5px; }
+#menu .nav-link { border-radius: 10px; padding: 10px 16px; transition: .2s; }
+#menu .nav-link:hover { background: rgba(255,255,255,.12); transform: translateX(4px); }
+#menu .nav-link.active { background: #2563eb; box-shadow: 0 4px 12px rgba(37,99,235,.5); }
+
+main h2 { font-weight: 700; color: #0f172a; }
+.card { border: 0; border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,.08); }
+
+.stat { border-left: 6px solid var(--couleur); transition: .2s; }
+.stat:hover { transform: translateY(-4px); }
+.stat strong { color: var(--couleur); }
+
+.btn { border-radius: 8px; font-weight: 500; }
+.form-control, .form-select { border-radius: 8px; }
+.table thead th, .table th { color: #64748b; font-size: .8rem; text-transform: uppercase; }
+.table-hover tbody tr:hover { background: #eff6ff; }
+.badge { padding: 6px 12px; border-radius: 20px; }
+
+body.bg-dark { background: linear-gradient(135deg, #0f172a, #2563eb) !important; }

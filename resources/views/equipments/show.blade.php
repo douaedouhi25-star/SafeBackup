@@ -13,7 +13,9 @@
         <p><strong>Description :</strong> {{ $equipment->description ?? '-' }}</p>
         <p><strong>Statut :</strong> {{ ucfirst($equipment->status) }}</p>
 
-        <a href="{{ route('equipments.edit', $equipment) }}" class="btn btn-warning">Modifier</a>
+        @if(auth()->user()->isAdmin())
+<a href="{{ route('equipments.edit', $equipment) }}" class="btn btn-warning">Modifier</a>
+@endif
         <a href="{{ route('equipments.index') }}" class="btn btn-secondary">Retour</a>
     </div>
 </div>
