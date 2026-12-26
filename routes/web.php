@@ -26,7 +26,7 @@ Route::middleware('auth')->group(function () {
 
     Route::redirect('/', '/dashboard');
 
-       Route::get('/dashboard', function () {
+    Route::get('/dashboard', function () {
         $mes = fn () => auth()->user()->isAdmin()
             ? Backup::query()
             : Backup::where('user_id', auth()->id());
