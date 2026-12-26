@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -13,13 +12,13 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('backup_id')
-                  ->constrained('backups')
-                  ->cascadeOnDelete();
+                ->constrained('backups')
+                ->cascadeOnDelete();
 
             $table->foreignId('user_id')
-                  ->nullable()
-                  ->constrained('users')
-                  ->nullOnDelete();
+                ->nullable()
+                ->constrained('users')
+                ->nullOnDelete();
 
             $table->string('action');
             $table->text('details')->nullable();

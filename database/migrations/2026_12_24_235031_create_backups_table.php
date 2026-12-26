@@ -16,10 +16,9 @@ return new class extends Migration
                   ->constrained('equipments')
                   ->cascadeOnDelete();
 
-            $table->foreignId('user_id')
-                  ->nullable()
+           $table->foreignId('user_id')
                   ->constrained('users')
-                  ->nullOnDelete();
+                  ->cascadeOnDelete();
 
             $table->string('name');
             $table->enum('type', ['full', 'incremental'])
