@@ -13,8 +13,8 @@ class AdminSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@safebackup.local'],
             [
-                'name' => 'Administrateur',
-                'password' => Hash::make('Admin@2026'),
+                'name' => 'Admin',
+                'password' => Hash::make('SafeBackup@2026!'),
                 'role' => 'admin',
             ]
         );
