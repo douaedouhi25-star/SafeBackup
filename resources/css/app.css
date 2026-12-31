@@ -7,3 +7,78 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+:root {
+    --slate-blue: #344650;
+    --alabaster: #F2E9DA;
+    --cognac: #A66A43;
+    --dark-brown: #493326;
+    --white: #FFFFFF;
+}
+
+/* Main background - Alabaster texture */
+body {
+    background-color: var(--alabaster);
+    background-image: url('/images/alabaster.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--dark-brown);
+}
+
+/* Sidebar - Slate Blue texture */
+.sidebar {
+    background-color: var(--slate-blue);
+    background-image: linear-gradient(
+        rgba(35, 50, 62, 0.82),
+        rgba(35, 50, 62, 0.82)
+    ), url('/images/slate-blue.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+}
+
+.sidebar a {
+    color: var(--white);
+    border-radius: 10px;
+    transition: 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--cognac);
+    color: var(--white);
+}
+
+/* Dashboard cards */
+.card {
+    background-color: rgba(255, 255, 255, 0.94);
+    color: var(--dark-brown);
+    border: 1px solid #DED2C1;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(52, 70, 80, 0.10);
+}
+
+/* Buttons - Cognac */
+.btn-primary {
+    background-color: var(--cognac);
+    border-color: var(--cognac);
+    color: white;
+    border-radius: 10px;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-brown);
+    border-color: var(--dark-brown);
+}
+
+/* Titles */
+h1, h2, h3 {
+    color: var(--slate-blue);
+}
+
+/* Elegant brown accent */
+.accent {
+    background-image: url('/images/cognac.jpg');
+    background-size: cover;
+    background-position: center;
+}

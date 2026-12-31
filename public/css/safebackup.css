@@ -1,31 +1,93 @@
-body { background: linear-gradient(135deg,#fdf2f8,#ede9fe 45%,#e0f2fe) fixed !important; font-family: "Poppins","Segoe UI",sans-serif; }
-#menu, .navbar { background: linear-gradient(165deg,#1e1b4b,#6d28d9 55%,#db2777) !important; }
-#menu h4 { font-weight: 800; font-size: 1.6rem; background: linear-gradient(90deg,#fde047,#89cff0,#f9a8d4); -webkit-background-clip: text; color: transparent; }
-#menu .nav-link { border-radius: 14px; padding: 11px 18px; transition: .25s; }
-#menu .nav-link:hover { background: rgba(255,255,255,.18); transform: translateX(6px); }
-#menu .nav-link.active { background: linear-gradient(90deg,#89cff0,#ec4899); box-shadow: 0 6px 18px rgba(236,72,153,.55); }
+:root {
+    --slate: #344650;
+    --alabaster: #F2E9DA;
+    --cognac: #A66A43;
+    --brown: #493326;
+}
 
-main h2 { font-weight: 800; background: linear-gradient(90deg,#6d28d9,#db2777,#89cff0); -webkit-background-clip: text; color: transparent; width: fit-content; }
-.card { border: 0; border-radius: 20px; background: rgba(255,255,255,.88); box-shadow: 0 10px 30px rgba(109,40,217,.15); }
+/* Main background - Alabaster texture */
+body {
+    background:
+        linear-gradient(rgba(242,233,218,.25), rgba(242,233,218,.25)),
+        url('/images/alabaster.jpg') center / cover fixed !important;
+    color: var(--brown);
+}
 
-.stat { --couleur: #7c3aed; background: linear-gradient(135deg,var(--couleur),#1e1b4b 160%); transition: .25s; }
-.stat span, .stat strong { color: #fff !important; }
-.stat:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 34px rgba(30,27,75,.35); }
+/* Sidebar - Original Navy Blue texture */
+#menu {
+   background:
+    linear-gradient(rgba(15, 30, 45, .25), rgba(15, 30, 45, .25)),
+    url('/images/navy-texture.webp') center / cover no-repeat !important;
+    background-color: var(--slate) !important;
+    color: white;
+}
 
-.btn { border: 0; border-radius: 30px; font-weight: 600; transition: .2s; }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.2); }
-.btn-primary { background: linear-gradient(90deg,#7c3aed,#db2777); }
-.btn-success { background: linear-gradient(90deg,#059669,#06b6d4); }
-.btn-info { background: linear-gradient(90deg,#22d3ee,#818cf8); }
-.btn-warning { background: linear-gradient(90deg,#bae6fd,#89cff0); }
-.btn-danger { background: linear-gradient(90deg,#f43f5e,#be123c); }
+/* Navbar - Navy Blue texture */
+.navbar {
+    background:
+        url('/images/navy-texture.webp') center / cover no-repeat !important;
+    background-color: var(--slate) !important;
+}
 
-.form-control, .form-select { border: 2px solid #ddd6fe; border-radius: 14px; }
-.form-control:focus, .form-select:focus { border-color: #a855f7; box-shadow: 0 0 0 4px rgba(168,85,247,.2); }
-.table { --bs-table-bg: transparent; }
-.table th { background: #ede9fe; color: #5b21b6; text-transform: uppercase; font-size: .8rem; }
-.table tbody tr:hover td { background: #fdf2f8; }
-.badge { padding: 7px 14px; border-radius: 30px; }
-body.bg-dark { background: linear-gradient(135deg,#1e1b4b,#7c3aed,#db2777,#89cff0) !important; }
+/* Sidebar links */
+#menu .nav-link {
+    color: white !important;
+    border-radius: 10px;
+    padding: 11px 16px;
+    transition: .3s ease;
+}
 
-#menu .nav-link.active { text-shadow: 0 1px 3px rgba(30,27,75,.6); }
+#menu .nav-link:hover,
+#menu .nav-link.active {
+    background: var(--cognac) !important;
+    color: white !important;
+}
+
+/* Cards - Alabaster texture */
+.card {
+    background:
+        linear-gradient(rgba(255,255,255,.78), rgba(255,255,255,.78)),
+        url('/images/alabaster.jpg') center / cover !important;
+    border: 1px solid #ded0bc;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(52,70,80,.12);
+}
+
+/* All buttons - Navy Blue texture */
+.btn,
+.btn-primary,
+.btn-info,
+.btn-warning,
+.btn-danger,
+.btn-success,
+.btn-secondary {
+    background:
+        url('/images/navy-texture.webp') center / cover no-repeat !important;
+    background-color: var(--slate) !important;
+    color: white !important;
+    border: 1px solid #536879 !important;
+    border-radius: 9px !important;
+    font-weight: 500;
+    transition: .3s ease;
+}
+
+.btn:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+/* Table header */
+.table thead th {
+    background: url('/images/navy-texture.webp') center / cover !important;
+    color: white !important;
+}
+
+/* Table borders */
+.table td {
+    border-color: #DED2C1 !important;
+}
+
+/* Titles */
+h1, h2, h3 {
+    color: var(--slate);
+}
